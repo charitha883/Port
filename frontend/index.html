@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX Genius - Your Partner in User Experience Design</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50%25' y='50%25' font-size='80' text-anchor='middle' dominant-baseline='central'%3E💡%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+    <style>
+        :root {
+            --primary-color: #6C63FF; /* A vibrant purple */
+            --secondary-color: #00C4CC; /* A bright teal */
+            --accent-color: #FF6B6B; /* A coral red */
+            --text-color: #333;
+            --light-text-color: #f4f4f4;
+            --background-color: #fff;
+            --light-background-color: #f9f9f9;
+            --border-color: #eee;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        /* Basic Reset & Body Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            margin-bottom: 0.8em;
+            color: var(--text-color);
+            line-height: 1.2;
+        }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            width: 100%;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-weight: 600;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #554DCC; /* Darker primary */
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+        }
+
+        /* Header */
+        .site-header {
+            background-color: var(--background-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-color);
+        }
+
+        .site-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .logo span {
+            margin-left: 8px;
+            color: var(--text-color);
+        }
+        .logo i {
+            font-style: normal;
+            font-size: 1.5em; /* Placeholder for icon */
+        }
+
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-list a {
+            font-weight: 500;
+            color: var(--text-color);
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-list a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-list a:hover::after,
+        .nav-list a.active::after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-color);
+            margin: 4px 0;
+            transition: 0.4s;
+        }
+
+        /* Main Content */
+        main {
+            flex-grow: 1;
+        }
+
+        section {
+            padding: 4rem 0;
+            overflow: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--light-text-color);
+            padding: 6rem 0;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5em;
+            color: var(--light-text-color);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            opacity: 0.9;
+        }
+
+        .hero .btn {
+            background-color: var(--accent-color);
+            color: var(--light-text-color);
+            font-size: 1.2rem;
+            padding: 1rem 2.5rem;
+        }
+        .hero .btn:hover {
+            background-color: #d65a5a; /* Darker accent */
+        }
+
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            background-color: var(--light-background-color);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow-color);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-item i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .feature-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5em;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--light-background-color);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background-color: var(--background-color);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-color);
+            text-align: center;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card .author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            padding: 2rem 0;
+            text-align: center;
+            background-color: var(--background-color);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .trust-badges h3 {
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .badge-list img {
+            max-height: 50px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .badge-list img:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background-color: var(--light-background-color);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-color);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .pricing-card.featured {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--light-text-color);
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .pricing-card.featured h3,
+        .pricing-card.featured .price,
+        .pricing-card.featured .price-duration,
+        .pricing-card.featured ul li {
+            color: var(--light-text-color);
+        }
+        .pricing-card.featured .btn {
+            background-color: var(--accent-color);
+            color: var(--light-text-color);
+        }
+        .pricing-card.featured .btn:hover {
+            background-color: #d65a5a;
+        }
+
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.8em;
+            color: var(--primary-color);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.2em;
+        }
+
+        .price-duration {
+            font-size: 1rem;
+            color: #777;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .pricing-card ul li {
+            margin-bottom: 0.8em;
+            display: flex;
+            align-items: center;
+            color: var(--text-color);
+        }
+
+        .pricing-card ul li::before {
+            content: '✓'; /* Placeholder for checkmark icon */
+            color: var(--secondary-color);
+            margin-right: 0.8em;
+            font-weight: 700;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--light-background-color);
+        }
+
+        .faq-question {
+            background-color: var(--background-color);
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .faq-question:hover {
+            background-color: var(--light-background-color);
+        }
+
+        .faq-question .icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 1rem 1.5rem;
+            background-color: var(--light-background-color);
+            border-top: 1px solid var(--border-color);
+            display: none; /* Hidden by default */
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-question .icon {
+            transform: rotate(180deg);
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 700px;
+            margin: 3rem auto 0 auto;
+            background-color: var(--light-background-color);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: var(--font-family);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-form .btn {
+            width: auto;
+            padding: 0.9rem 2rem;
+        }
+
+        /* Account Area */
+        .account-page {
+            background-color: var(--light-background-color);
+            padding: 3rem 0;
+            min-height: 60vh;
+        }
+
+        .account-page h2 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .account-details,
+        .account-settings,
+        .account-support {
+            background-color: var(--background-color);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-color);
+            margin-bottom: 2rem;
+        }
+
+        .account-details h3,
+        .account-settings h3,
+        .account-support h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .account-details p,
+        .account-settings p {
+            margin-bottom: 0.8em;
+        }
+
+        .account-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: #333;
+            color: var(--light-text-color);
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .site-footer .container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .footer-nav {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-nav a {
+            color: var(--light-text-color);
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--light-text-color);
+            font-size: 1.5rem;
+            margin: 0 0.8rem;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .site-header .container {
+                flex-wrap: wrap;
+            }
+            .logo {
+                width: 100%;
+                text-align: center;
+                margin-bottom: 1rem;
+            }
+            .nav-list {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                gap: 0.5rem;
+            }
+            .nav-list.open {
+                display: flex;
+            }
+            .nav-list li {
+                padding: 0.5rem 0;
+                border-top: 1px solid var(--border-color);
+            }
+            .nav-list a {
+                display: block;
+                padding: 0.5rem 0;
+            }
+            .hamburger {
+                display: flex;
+                position: absolute; /* to move it to top right, relative to container */
+                right: 1.5rem;
+                top: 1.5rem;
+            }
+
+            .hero {
+                padding: 4rem 0;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .hero .btn {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+
+            .features-grid, .testimonial-grid, .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1); /* Reset scale on mobile */
+            }
+            .site-footer .container {
+                flex-direction: column;
+            }
+            .footer-nav {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="#" class="logo" onclick="navigate('landing'); return false;">💡<span>UX Genius</span></a>
+            <div class="hamburger" id="hamburger-menu">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <nav>
+                <ul class="nav-list" id="main-nav">
+                    <li><a href="#" onclick="navigate('landing'); return false;">Home</a></li>
+                    <li><a href="#" onclick="navigate('features-pricing'); return false;">Features & Pricing</a></li>
+                    <li><a href="#" onclick="navigate('faq-contact'); return false;">FAQ & Contact</a></li>
+                    <li><a href="#" onclick="if(window.isLoggedIn) { navigate('account'); } else { showLoginPrompt(); } return false;" id="account-link">My Account</a></li>
+                    <li><a href="#" class="btn" onclick="showSignupPrompt(); return false;">Get Started</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="app-content">
+        <!-- Content will be injected here by JavaScript -->
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <nav>
+                <ul class="footer-nav">
+                    <li><a href="#" onclick="navigate('landing'); return false;">Home</a></li>
+                    <li><a href="#" onclick="navigate('features-pricing'); return false;">Features</a></li>
+                    <li><a href="#" onclick="navigate('faq-contact'); return false;">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </nav>
+            <div class="social-links">
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter-square"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-square"></i></a>
+            </div>
+            <p>&copy; 2023 UX Genius. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Use a simple global variable to simulate login state
+        let isLoggedIn = false;
+        const appContent = document.getElementById('app-content');
+        const mainNav = document.getElementById('main-nav');
+        const hamburgerMenu = document.getElementById('hamburger-menu');
+        const accountLink = document.getElementById('account-link');
+
+        // Simulate Font Awesome for social icons, since external resources are restricted
+        // In a real project, you would link to Font Awesome CDN or host SVGs
+        function injectDummyIcons() {
+            const style = document.createElement('style');
+            style.textContent = `
+                .fab::before { font-family: sans-serif; font-weight: bold; }
+                .fab.fa-linkedin::before { content: "in"; padding: 0 2px; }
+                .fab.fa-twitter-square::before { content: "t"; padding: 0 2px; }
+                .fab.fa-facebook-square::before { content: "f"; padding: 0 2px; }
+            `;
+            document.head.appendChild(style);
+        }
+        injectDummyIcons();
+
+
+        function closeMobileMenu() {
+            if (mainNav.classList.contains('open')) {
+                mainNav.classList.remove('open');
+            }
+        }
+
+        // --- Page Content Render Functions ---
+        function renderLandingPage() {
+            appContent.innerHTML = `
+                <section class="hero">
+                    <div class="container">
+                        <h1>Unlock Intuitive Experiences with UX Genius</h1>
+                        <p>We empower designers and businesses to create products that users love, driving engagement and growth through cutting-edge UX solutions.</p>
+                        <a href="#" class="btn" onclick="showSignupPrompt(); return false;">Get Started Today</a>
+                    </div>
+                </section>
+
+                <section class="features">
+                    <div class="container text-center">
+                        <h2>Why Choose UX Genius?</h2>
+                        <div class="features-grid">
+                            <div class="feature-item">
+                                <i>🚀</i>
+                                <h3>Data-Driven Insights</h3>
+                                <p>Leverage analytics and user research to make informed design decisions.</p>
+                            </div>
+                            <div class="feature-item">
+                                <i>✨</i>
+                                <h3>Seamless Workflows</h3>
+                                <p>Streamline your design process from ideation to implementation with our tools.</p>
+                            </div>
+                            <div class="feature-item">
+                                <i>💡</i>
+                                <h3>User-Centered Design</h3>
+                                <p>Put your users first with methodologies proven to enhance satisfaction.</p>
+                            </div>
+                            <div class="feature-item">
+                                <i>🤝</i>
+                                <h3>Collaborative Platform</h3>
+                                <p>Work together effortlessly with your team and stakeholders.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="testimonials">
+                    <div class="container text-center">
+                        <h2>What Our Clients Say</h2>
+                        <div class="testimonial-grid">
+                            <div class="testimonial-card">
+                                <p>"UX Genius transformed our product! The insights were invaluable, and the support was exceptional."</p>
+                                <div class="author">- Jane Doe, CEO of InnovateTech</div>
+                            </div>
+                            <div class="testimonial-card">
+                                <p>"Our conversion rates soared after implementing the changes suggested by UX Genius. Highly recommend!"</p>
+                                <div class="author">- John Smith, Product Manager at Global Solutions</div>
+                            </div>
+                            <div class="testimonial-card">
+                                <p>"Finally, a platform that truly understands user experience. It's a game-changer for our design team."</p>
+                                <div class="author">- Emily White, Lead UX Designer at Creative Co.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="trust-badges">
+                    <div class="container">
+                        <h3>Trusted by Industry Leaders</h3>
+                        <div class="badge-list">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'%3E%3Crect width='100' height='50' fill='%23ccc'/%3E%3Ctext x='50' y='25' font-size='12' fill='%23000' text-anchor='middle' dominant-baseline='middle'%3EPartner Logo 1%3C/text%3E%3C/svg%3E" alt="Partner Logo 1">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'%3E%3Crect width='100' height='50' fill='%23ccc'/%3E%3Ctext x='50' y='25' font-size='12' fill='%23000' text-anchor='middle' dominant-baseline='middle'%3EPartner Logo 2%3C/text%3E%3C/svg%3E" alt="Partner Logo 2">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'%3E%3Crect width='100' height='50' fill='%23ccc'/%3E%3Ctext x='50' y='25' font-size='12' fill='%23000' text-anchor='middle' dominant-baseline='middle'%3EPartner Logo 3%3C/text%3E%3C/svg%3E" alt="Partner Logo 3">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'%3E%3Crect width='100' height='50' fill='%23ccc'/%3E%3Ctext x='50' y='25' font-size='12' fill='%23000' text-anchor='middle' dominant-baseline='middle'%3EPartner Logo 4%3C/text%3E%3C/svg%3E" alt="Partner Logo 4">
+                        </div>
+                    </div>
+                </section>
+            `;
+            closeMobileMenu();
+        }
+
+        function renderFeaturesPricingPage() {
+            appContent.innerHTML = `
+                <section class="features">
+                    <div class="container text-center">
+                        <h2>Powerful Features for Every UX Challenge</h2>
+                        <div class="features-grid">
+                            <div class="feature-item">
+                                <i>🔍</i>
+                                <h3>User Research Tools</h3>
+                                <p>Conduct surveys, interviews, and usability tests with ease.</p>
+                            </div>
+                            <div class="feature-item">
+                                <i>📊</i>
+                                <h3>Analytics Integration</h3>
+                                <p>Connect your data sources for deep insights into user behavior.</p>
+                            </div>
+                            <div class="feature-item">
+                                <i>🎨</i>
+                                <h3>Prototyping & Wireframing</h3>
+                                <p>Build interactive prototypes quickly to validate ideas.</p>
+                            </div>
+                            <div class="feature-item">
+                                <i>🧪</i>
+                                <h3>A/B Testing</h3>
+                                <p>Optimize your designs with robust A/B testing capabilities.</p>
+                            </div>
+                            <div class="feature-item">
+                                <i>💬</i>
+                                <h3>Feedback Management</h3>
+                                <p>Collect, organize, and act on user feedback efficiently.</p>
+                            </div>
+                            <div class="feature-item">
+                                <i>☁️</i>
+                                <h3>Cloud Collaboration</h3>
+                                <p>Share projects and collaborate in real-time from anywhere.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="pricing">
+                    <div class="container text-center">
+                        <h2>Simple & Transparent Pricing</h2>
+                        <p>Choose the plan that best fits your design needs and team size.</p>
+                        <div class="pricing-grid">
+                            <div class="pricing-card">
+                                <h3>Starter</h3>
+                                <div class="price">$29</div>
+                                <div class="price-duration">per month</div>
+                                <ul>
+                                    <li>Basic User Research</li>
+                                    <li>5 Project Slots</li>
+                                    <li>Standard Analytics</li>
+                                    <li>Email Support</li>
+                                    <li>Community Access</li>
+                                </ul>
+                                <a href="#" class="btn btn-outline" onclick="showSignupPrompt('Starter'); return false;">Get Started</a>
+                            </div>
+                            <div class="pricing-card featured">
+                                <h3>Pro</h3>
+                                <div class="price">$79</div>
+                                <div class="price-duration">per month</div>
+                                <ul>
+                                    <li>Advanced User Research</li>
+                                    <li>Unlimited Projects</li>
+                                    <li>Deep Analytics & A/B Testing</li>
+                                    <li>Priority Email & Chat Support</li>
+                                    <li>Team Collaboration</li>
+                                    <li>Custom Branding</li>
+                                </ul>
+                                <a href="#" class="btn" onclick="showSignupPrompt('Pro'); return false;">Choose Pro</a>
+                            </div>
+                            <div class="pricing-card">
+                                <h3>Enterprise</h3>
+                                <div class="price">Custom</div>
+                                <div class="price-duration">tailored for large teams</div>
+                                <ul>
+                                    <li>All Pro Features</li>
+                                    <li>Dedicated Account Manager</li>
+                                    <li>On-Premise Deployment Option</li>
+                                    <li>24/7 Phone & Slack Support</li>
+                                    <li>Advanced Security & Compliance</li>
+                                    <li>API Access</li>
+                                </ul>
+                                <a href="#" class="btn btn-outline" onclick="navigate('faq-contact'); return false;">Contact Sales</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+            closeMobileMenu();
+        }
+
+        function renderFaqContactPage() {
+            appContent.innerHTML = `
+                <section class="faq">
+                    <div class="container">
+                        <h2 class="text-center">Frequently Asked Questions</h2>
+                        <div class="faq-list">
+                            <div class="faq-item">
+                                <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                                    <span>What is UX Genius?</span>
+                                    <span class="icon">▼</span>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>UX Genius is a comprehensive platform designed for UX designers and product teams to streamline their design processes, conduct user research, analyze data, and collaborate effectively to build user-centered products.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                                    <span>Do you offer a free trial?</span>
+                                    <span class="icon">▼</span>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Yes, we offer a 14-day free trial for our Pro plan. No credit card required to start!</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                                    <span>Is my data secure with UX Genius?</span>
+                                    <span class="icon">▼</span>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Absolutely. We prioritize your data security with industry-standard encryption, regular backups, and compliance with GDPR and other privacy regulations.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                                    <span>How do I get support?</span>
+                                    <span class="icon">▼</span>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>You can reach our support team via email or live chat during business hours. Enterprise plans include dedicated support and 24/7 phone assistance.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="contact">
+                    <div class="container">
+                        <h2 class="text-center">Contact Us</h2>
+                        <p class="text-center">Have a question that's not answered? Reach out to our team!</p>
+                        <form class="contact-form" id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </section>
+            `;
+
+            // Add event listeners for FAQ toggles
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    item.classList.toggle('active');
+                    question.setAttribute('aria-expanded', item.classList.contains('active'));
+                });
+                question.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        item.classList.toggle('active');
+                        question.setAttribute('aria-expanded', item.classList.contains('active'));
+                    }
+                });
+            });
+
+            // Add event listener for contact form submission
+            document.getElementById('contact-form').addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent actual form submission
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData.entries());
+                console.log('Contact form submitted:', data);
+                alert('Thank you for your message! We will get back to you shortly.');
+                this.reset(); // Clear the form
+            });
+            closeMobileMenu();
+        }
+
+        function renderAccountPage() {
+            if (!isLoggedIn) {
+                appContent.innerHTML = `<section class="account-page container text-center"><h2>Access Denied</h2><p>Please log in to view your account.</p><a href="#" class="btn" onclick="showLoginPrompt(); return false;">Log In</a></section>`;
+                return;
+            }
+
+            appContent.innerHTML = `
+                <section class="account-page">
+                    <div class="container">
+                        <h2>My Account Dashboard</h2>
+
+                        <div class="account-details">
+                            <h3>Profile Information</h3>
+                            <p><strong>Name:</strong> John Doe</p>
+                            <p><strong>Email:</strong> john.doe@example.com</p>
+                            <p><strong>Plan:</strong> Pro (Active)</p>
+                            <div class="account-actions">
+                                <a href="#" class="btn btn-outline" onclick="alert('Feature Coming Soon: Edit Profile'); return false;">Edit Profile</a>
+                                <a href="#" class="btn btn-outline" onclick="alert('Feature Coming Soon: Manage Subscription'); return false;">Manage Subscription</a>
+                            </div>
+                        </div>
+
+                        <div class="account-settings">
+                            <h3>Settings</h3>
+                            <p><strong>Notification Preferences:</strong> Enabled</p>
+                            <p><strong>Theme:</strong> Light</p>
+                            <div class="account-actions">
+                                <a href="#" class="btn btn-outline" onclick="alert('Feature Coming Soon: Update Settings'); return false;">Update Settings</a>
+                                <a href="#" class="btn btn-outline" onclick="alert('Feature Coming Soon: Change Password'); return false;">Change Password</a>
+                            </div>
+                        </div>
+
+                        <div class="account-support">
+                            <h3>Support & Help</h3>
+                            <p>Need assistance? Our team is here to help.</p>
+                            <div class="account-actions">
+                                <a href="#" class="btn" onclick="navigate('faq-contact'); return false;">Visit FAQ & Contact</a>
+                                <a href="#" class="btn btn-outline" onclick="alert('Feature Coming Soon: Submit Ticket'); return false;">Submit a Support Ticket</a>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button class="btn btn-outline" onclick="logout(); return false;">Log Out</button>
+                        </div>
+                    </div>
+                </section>
+            `;
+            closeMobileMenu();
+        }
+
+        // --- Core Navigation and Authentication Simulation ---
+        function navigate(page) {
+            // Update active state in nav
+            document.querySelectorAll('.nav-list a').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = document.querySelector(`.nav-list a[onclick*="navigate('${page}')"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            } else if (page === 'account' && isLoggedIn) {
+                 // Special handling for account link if isLoggedIn is true and it's not a direct match
+                document.getElementById('account-link').classList.add('active');
+            }
+
+
+            switch (page) {
+                case 'landing':
+                    renderLandingPage();
+                    break;
+                case 'features-pricing':
+                    renderFeaturesPricingPage();
+                    break;
+                case 'faq-contact':
+                    renderFaqContactPage();
+                    break;
+                case 'account':
+                    renderAccountPage();
+                    break;
+                default:
+                    renderLandingPage(); // Fallback to landing page
+            }
+            window.scrollTo(0, 0); // Scroll to top on page navigation
+        }
+
+        function showLoginPrompt() {
+            const confirmed = confirm('To access your account, please log in. (Simulated)');
+            if (confirmed) {
+                isLoggedIn = true;
+                updateAccountLink();
+                navigate('account');
+                alert('You are now "logged in"!');
+            }
+        }
+
+        function showSignupPrompt(plan = '') {
+            const confirmed = confirm(`Sign up for UX Genius ${plan ? '(' + plan + ' plan)' : ''}! (Simulated)`);
+            if (confirmed) {
+                isLoggedIn = true;
+                updateAccountLink();
+                navigate('account'); // After signup, typically go to account/onboarding
+                alert('Welcome to UX Genius! You are now "logged in" and ready to onboard.');
+            }
+        }
+
+        function logout() {
+            const confirmed = confirm('Are you sure you want to log out?');
+            if (confirmed) {
+                isLoggedIn = false;
+                updateAccountLink();
+                navigate('landing');
+                alert('You have been "logged out".');
+            }
+        }
+
+        function updateAccountLink() {
+            if (isLoggedIn) {
+                accountLink.textContent = 'My Account';
+            } else {
+                accountLink.textContent = 'My Account'; // Still 'My Account' but clicking prompts login
+            }
+        }
+
+        // --- Event Listeners and Initial Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial page load
+            navigate('landing');
+            updateAccountLink(); // Ensure link text is correct on load
+
+            // Hamburger menu toggle
+            hamburgerMenu.addEventListener('click', () => {
+                mainNav.classList.toggle('open');
+            });
+
+            // Close mobile menu when a nav link is clicked
+            mainNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+        });
+    </script>
+</body>
+</html>
